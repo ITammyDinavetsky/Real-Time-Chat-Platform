@@ -1,0 +1,15 @@
+.conversation {
+  margin: 8px;
+}
+
+.conversation.submit {
+}
+
+.conversation.notSubmit {
+  background-color: #939494;
+  
+}
+.content{
+  color: #424242;
+  font-size:x-small;
+}

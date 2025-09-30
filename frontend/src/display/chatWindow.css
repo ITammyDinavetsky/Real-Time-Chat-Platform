@@ -1,0 +1,147 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+    height: 100%;
+    
+}
+
+.messages-wrapper {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column-reverse;
+  /* width: 75%; */
+  overflow-y: auto;
+    box-sizing: border-box;
+
+}
+
+.message-bubble {
+  display: inline-block;
+  max-width: 70%;
+  margin: 8px;
+  padding: 10px 15px;
+  border-radius: 15px;
+  word-wrap: break-word;
+  direction: rtl;
+  position: relative; /* נוספה כדי לאפשר מיקום יחסי של כפתורי הפעולה */
+}
+
+.message-bubble.own {
+  background-color: #ffffff;
+  color: #000;
+  align-self: flex-start;
+  border-top-right-radius: 0;
+  border: 1px solid #2ac6c6;
+}
+
+.message-bubble.other {
+  background-color: #2ac6c6;
+  color: white;
+  align-self: flex-end;
+  border-top-left-radius: 0;
+}
+
+.message-date {
+  font-size: 0.7rem;
+  color: gray;
+  margin-bottom: 3px;
+}
+
+.message-sender {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.message-content {
+  white-space: pre-wrap;
+}
+
+.message-input-bar {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  background-color: white;
+  /* height: auto; */
+  align-items: center;
+  /* width: 70%; */
+  flex-shrink: 0;
+    box-sizing: border-box;
+  /* position: sticky;
+  bottom: 0; */
+}
+
+.message-input-bar input {
+  flex: 1;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.message-input-bar button {
+  margin-right: 10px;
+  padding: 8px 16px;
+}
+
+.new-message-notice {
+  background-color: #ffdc5d;
+  padding: 5px 10px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  color: #333;
+  position: sticky;
+  bottom: 60px;
+  z-index: 2;
+}
+
+/* ===== כפתורי עריכה ומחיקה ===== */
+.message-bubble.own:hover .message-actions {
+  display: flex;
+}
+
+.message-actions {
+  display: none;
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  gap: 6px;
+}
+
+.message-actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.message-actions button:hover {
+  color: #000;
+}
+.voice-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.play-button {
+  background-color: #25d366;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.play-button:hover {
+  background-color: #128c7e;
+}
+
+.voice-message audio {
+  display: none; /* נעלים את נגן הדיפולט */
+}
